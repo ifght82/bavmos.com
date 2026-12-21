@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бавмось, студія ігор і мультиків для малят</title>
+<meta name="description" content="Бавмось, українська студія ігор і мультиків для малят. Скоро тут з'являться наші перші історії.">
+<meta property="og:title" content="Бавмось, студія ігор і мультиків для малят">
+<meta property="og:description" content="Скоро тут з'являться наші перші історії.">
+<meta property="og:image" content="https://bavmos.com/img/og.jpg">
+<meta property="og:url" content="https://bavmos.com/">
+<meta name="theme-color" content="#F7F2E6">
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+  // Заставка грає лише з увімкненим JS і без системного обмеження руху; інакше одразу нерухомий знак.
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.className = 'intro-on';
+</script>
+<style>
+  :root{ --coffee:#5A3A24; --ink:#2E1C12; --paper:#F7F2E6; }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:var(--paper) url("img/paper.jpg") repeat; background-size:600px;
+    color:var(--coffee); font-family:Georgia,"Times New Roman",serif;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  main{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4vh 16px 2vh; text-align:center}
+  .stage{position:relative; width:min(94vw,860px)}
+  .soft{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+    mask-composite:intersect;
+  }
+  .logo{width:100%; height:auto; display:block; animation:appear 1.6s ease-out both}
+  .intro{display:none; position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; object-fit:cover; pointer-events:none}
+  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .lead{margin:0; font-size:clamp(19px,3.2vw,26px); animation:appear 1.2s .5s ease-out both}
+  .soon{margin:10px 0 0; font-size:clamp(16px,2.6vw,19px); opacity:.85; animation:appear 1.2s .7s ease-out both}
+  .en{margin:16px 0 0; font-size:14px; opacity:.6; animation:appear 1.2s .9s ease-out both}
+  footer{text-align:center; font-size:13px; opacity:.6; padding:18px 0 22px}
+  @keyframes appear{from{opacity:0; filter:blur(3px)} to{opacity:1; filter:none}}
+
+  /* режим заставки: відео грає над нерухомим знаком, наприкінці знак проступає замість відео, підписи з'являються */
+  .intro-on .intro{display:block; transition:opacity .5s ease-out}
+  .intro-on .logo{animation:none; opacity:0}
+  .intro-on .lead,.intro-on .soon,.intro-on .en,.intro-on footer{animation:none; opacity:0; filter:blur(3px); transition:opacity 1.1s ease-out, filter 1.1s ease-out}
+  .intro-on.text .lead,.intro-on.text .soon,.intro-on.text .en,.intro-on.text footer{filter:none}
+  .intro-on.text .lead{opacity:1}
+  .intro-on.text .soon{opacity:.85; transition-delay:.2s}
+  .intro-on.text .en{opacity:.6; transition-delay:.4s}
+  .intro-on.text footer{opacity:.6; transition-delay:.6s}
+  .intro-on.done .logo{opacity:1; transition:opacity .5s ease-out}
+  .intro-on.done .intro{opacity:0}
+  .intro-on.failed .logo{animation:appear 1.6s ease-out both}
+</style>
+</head>
+<body>
+<main>
+  <h1>Бавмось</h1>
+  <div class="stage">
+    <img class="logo soft" src="img/logo.jpg" width="1600" height="1070" alt="Бавмось, Bavmos Animation Studio">
+    <video class="intro soft" id="intro" src="img/intro.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <p class="lead">Студія ігор і мультиків для малят</p>
+  <p class="soon">Скоро тут з'являться наші перші історії.</p>
+  <p class="en">Games and cartoons for little ones. Coming soon.</p>
+</main>
+<footer>© 2026 Бавмось · bavmos.com</footer>
+<script>
+(function () {
+  var root = document.documentElement, v = document.getElementById('intro');
+  if (root.className.indexOf('intro-on') < 0 || !v) return;
+  var add = function (c) { if ((' ' + root.className + ' ').indexOf(' ' + c + ' ') < 0) root.className += ' ' + c; };
+  var finished = false;
+  function finish(failed) {
+    if (finished) return; finished = true;
+    if (failed) { add('failed'); try { v.pause(); } catch (e) {} }
+    add('text'); add('done');
+  }
+  function start() {
+    var guard = setTimeout(function () { finish(true); }, 3000);   // відео не почалося за 3 с: показати нерухомий знак
+    v.addEventListener('playing', function () {
+      clearTimeout(guard);
+      setTimeout(function () { add('text'); }, 3000);               // підписи наприкінці проявлення
+      setTimeout(function () { finish(false); }, 6000);              // страховка, якщо відео застрягне
+    }, { once: true });
+    v.addEventListener('timeupdate', function () { if (v.currentTime >= 3) add('text'); });   // підписи за часом самого відео
+    v.addEventListener('ended', function () { finish(false); });
+    v.addEventListener('error', function () { finish(true); });
+    var p = v.play(); if (p && p.catch) p.catch(function () { finish(true); });
+  }
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', function h() { if (!document.hidden) { document.removeEventListener('visibilitychange', h); start(); } });
+  } else start();
+})();
+</script>
+</body>
+</html>
