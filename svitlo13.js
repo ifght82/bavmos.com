@@ -1,0 +1,4 @@
+document.addEventListener('click',e=>{const h=e.target.closest('.ho');if(h)h.classList.toggle('z');const s=e.target.closest('.sw');if(s){s.closest('section').classList.toggle('z');const p=s.querySelector('span'),t=p.textContent;p.textContent=s.dataset.t;s.dataset.t=t}
+const j=e.target.closest('.hb');if(j){j.classList.remove('up');void j.offsetWidth;j.classList.add('up')}
+const g=e.target.closest('.hs2,.hr button,.vk,.kt');if(g)g.classList.toggle('z')});
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.addEventListener('pointermove',e=>{const h=document.querySelector('main:not([hidden]) .he, body>.he');if(h&&scrollY<innerHeight){h.style.setProperty('--x',(e.clientX/innerWidth*2-1).toFixed(3));h.style.setProperty('--y',(e.clientY/innerHeight*2-1).toFixed(3))}});
