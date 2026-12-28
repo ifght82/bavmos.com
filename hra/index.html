@@ -173,7 +173,7 @@ let oc=null,dn=false;const FST=['v_khto','e_khto','klats','muz'];
 async function dec(){if(dn)return;dn=true;try{oc=oc||new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000)}catch(e){}
  for(;;){const Z=window.ZV||{},k=FST.find(x=>Z[x])||wantV&&Z[wantV]&&wantV||wantR&&Z[wantR[0]]&&wantR[0]||Object.keys(Z)[0],c=oc||ac;if(!k||!c)break;const b=Z[k];delete Z[k];if(buf[k])continue;
   try{let u=b;if(typeof b==='string'){const x=atob(b);u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);u=u.buffer}const d=await new Promise((g,j)=>{const p=c.decodeAudioData(u,g,j);if(p&&p.catch)p.catch(j)});buf[k]=d;
-   if(ac){if(wantS&&wantS[0]===k&&!song)music(...wantS);if(wantR&&wantR[0]===k&&!room)amb(...wantR);if(wantV===k){wantV=null;say(k)}}}catch(e){}
+   if(ac){if(wantS&&wantS[0]===k&&!song)music(...wantS);if(wantR&&wantR[0]===k&&!room){const v=vq(k.split('_').pop()),g=v&&v.dataset.l===cur&&!v.paused,l=wantR[1];if(g||l)amb(k,l,g?v.currentTime:0)}if(wantV===k){wantV=null;say(k)}}}catch(e){}
   await new Promise(g=>setTimeout(g,16))}
  dn=false}
 window.zvReady=dec;
@@ -184,7 +184,12 @@ const KOLO={muz:[.25,5668799/48000]};
 function play(k,bus,g,loop,at,f){if(!ac||!buf[k])return null;const o=ac.createBufferSource(),v=ac.createGain(),t=ac.currentTime;o.buffer=buf[k];o.loop=!!loop;const q=KOLO[k];if(q&&loop){o.loopStart=q[0];o.loopEnd=q[0]+q[1];at=q[0]}v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+(f||.05));o.connect(v).connect(bs[bus]);o.start(t,(at||0)%o.buffer.duration);return{k,o,v,end:false}}
 function halt(h,f){if(!h)return;const t=ac.currentTime;h.v.gain.cancelScheduledValues(t);h.v.gain.setTargetAtTime(0,t,f/3);try{h.o.stop(t+f*1.5)}catch(e){}}
 // amb: звук кімнати, day і night по колу, zas один раз разом із роликом
-function amb(k,loop,at){wantR=k&&loop?[k,loop,0]:null;halt(room,.35);room=k?play(k,'snd',1,loop,at,.12):null}
+function amb(k,loop,at){wantR=k?[k,loop,0]:null;halt(room,.35);room=k?play(k,'snd',1,loop,at,.12):null;if(room){room.t=ac.currentTime;room.at=at||0;room.lp=loop;room.L=room.o.buffer.duration;const v=rv();if(loop&&v&&v.duration>1&&v.duration<room.L)room.o.loopEnd=room.L=v.duration}}
+// звук кімнати йде за роликом: коло звуку дорівнює колу ролика, а коли розійшлися більш як на 0,12 с, звук стає на місце ролика
+const rv=()=>{const m=room&&/_(den|nich|zas|dot|spr|son|ran)$/.exec(room.k),v=m&&vq(m[1]);return v&&v.dataset.l===cur&&$('sq').lastElementChild===v?v:null};
+let rb=0;setInterval(()=>{const v=rv();if(!v||v.paused||v.seeking||v.playbackRate!==1||ac.state!=='running'){rb=0;return}
+ const p=room.at+ac.currentTime-room.t,c=v.currentTime,L=room.L;if(!room.lp&&Math.max(p,c)>L-.2){rb=0;return}
+ let d=p-c;if(room.lp)d=((d%L)+L*1.5)%L-L/2;window.__rd=d;if(Math.abs(d)<.12){rb=0;return}if(++rb<2)return;rb=0;const h=room;amb(h.k,h.lp,v.currentTime);h.v.gain.cancelScheduledValues(0);h.v.gain.setTargetAtTime(0,ac.currentTime,.04)},200);
 function music(k,g,loop){wantS=k?[k,g,loop]:null;if(song&&song.k===k){song.v.gain.cancelScheduledValues(ac.currentTime);song.v.gain.setTargetAtTime(g,ac.currentTime,.5);return}halt(song,1.2);song=k?play(k,'duck',g,loop,0,1.2):null}
 // одна фраза за раз, музика на цей час тихішає
 function say(k,wait=0){if(set.lang)k=k.replace(/^v_/,'e_');const n=++sayN;setTimeout(()=>{if(n!==sayN||!set.voice)return;halt(talk,.15);talk=play(k,'voice',1,false,0,.02);if(!talk){if(!buf[k])wantV=k;return}wantV=null;const h=talk;bs.duck.gain.setTargetAtTime(.35,ac.currentTime,.15);h.o.onended=()=>{if(talk===h){talk=null;bs.duck.gain.setTargetAtTime(1,ac.currentTime,.4)}}},wait)}
@@ -244,13 +249,15 @@ function sqstill(n){SQ.forEach(([k,t,s,l,ls])=>setTimeout(()=>{if(n===sn)sqshow(
 // світло згасає, у темряві міняється ролик, світло повертається; склейки не видно
 function sqdusk(n,f){$('sd').classList.add('on');setTimeout(()=>{if(n!==sn)return;f();setTimeout(()=>{if(n===sn)$('sd').classList.remove('on')},300)},520)}
 function sqnight(n){sqdusk(n,()=>sqvid('nich',n,0,1,0,()=>sqshow('off',0,1,0)))}
-function sqloop(off){const n=sn;$('sd').classList.remove('on');if(set.calm)amb(cur+(off?'_nich':'_den'),true,0);else sqvid(off?'nich':'den',n,.3,1,0);if(!off){say('v_'+cur+'_den',1000);hint(n)}}
-function hint(n){setTimeout(()=>{if(n===sn&&$('r').classList.contains('a')&&!$('r').classList.contains('off'))say('v_chas')},9000)}
+function sqloop(off){const n=sn;$('sd').classList.remove('on');if(set.calm)amb(cur+(off?'_nich':'_den'),true,0);else if(off)sqvid('nich',n,.3,1,0);else ranit(n,.3);if(!off){const w=cur==='wreath'&&!set.calm;say('v_'+cur+'_den',w?60:1000);hint(n,w?13800:9000)}}
+// день починається: Оленка одразу співає, решта одразу у своєму колі. Якщо ролик співу ще не прийшов за 3 с, грає коло
+function ranit(n,s,bad){if(cur!=='wreath')return sqvid('den',n,s,1,0,bad);const o=want('spr');if(o.readyState&&o.currentTime>0)o.currentTime=0;setTimeout(()=>{if(n===sn&&act!=='spr')sqvid('den',n,.3,1,0,bad)},3000);dia('spr',n,s)}
+function hint(n,t){setTimeout(()=>{if(n===sn&&$('r').classList.contains('a')&&!$('r').classList.contains('off'))say('v_chas')},t)}
 // PU: уже завантажені файли; want: дати ролику чи малюнку джерело, коли він потрібен; ldr: черга кімнати, по одному ролику
 const PU={},IM={},U=f=>PU[f]||f;let lq=0;
 function want(k){const i=sqi(k);if(!cur||i.dataset.l===cur)return i;i.dataset.l=cur;i.src=U(`nova_${cur}_${k}.${i.tagName==='VIDEO'?'mp4':'jpg'}`);return i}
 function ldr(z){const q=++lq,first=z?'off':'on';[...$('sq').children].forEach(i=>{if(i.dataset.r===cur)return;i.dataset.r=cur;i.dataset.l='';i._s=0;i._e=0;if(i._b){URL.revokeObjectURL(i._b);i._b=0}i.removeAttribute('src');if(i.tagName==='VIDEO')i.load()});
- want(first);const O=z?['nich','ran','den','son','zas','dot','spr']:['den','zas','dot','nich','spr','son','ran'];
+ want(first);const O=z?['nich','ran',...(cur==='wreath'?['spr']:[]),'den','son','zas','dot','spr']:[...(cur==='wreath'?['spr']:[]),'den','zas','dot','nich','spr','son','ran'];
  (async()=>{for(const k of O){if(q!==lq)return;const v=want(k);if(v.readyState<2)await new Promise(g=>{const t=setTimeout(g,6000),f=()=>{clearTimeout(t);g()};v.addEventListener('loadeddata',f,{once:true});v.addEventListener('error',f,{once:true})});if(k===O[0]){await new Promise(g=>setTimeout(g,900));if(q===lq&&pd1){pd2=cur;tl2(pd1,true)}}}
   if(q===lq)[...$('sq').children].forEach(i=>want(i.dataset.k))})()}
 // ще на заставці й мапі: спершу шість кімнат, потім шість денних кіл; поки дитина в кімнаті, черга чекає
@@ -258,11 +265,11 @@ function ldr(z){const q=++lq,first=z?'off':'on';[...$('sq').children].forEach(i=
 const HK=H.map(h=>h[0]).filter(k=>NS.includes(k)),nap=t=>new Promise(g=>setTimeout(g,t)),free=async()=>{while(busy||$('r').classList.contains('a'))await nap(300)};let AB=null;
 async function mov(k,x){const f=`nova_${k}_${x}`;while(!PU[f]){await free();const a=AB=AB&&!AB.signal.aborted?AB:new AbortController();try{const o=await fetch(f,{signal:a.signal});if(!o.ok)return;const b=await o.blob(),t='video/mp4';PU[f]=URL.createObjectURL(b.type===t?b:new Blob([b],{type:t}))}catch(e){if(!a.signal.aborted)return}}}
 const pic=(k,x)=>{const f=`nova_${k}_${x}`;if(IM[f])return 0;const i=IM[f]=new Image();i.src=f;return i.decode().catch(()=>{})};
-const ZP=[["zv1.bin",[["cabbage_den",60525],["comet_den",64173],["moon_den",60525],["star_den",60525],["straw_den",59949],["v_cabbage_den",18093],["v_comet_den",18477],["v_moon_den",12525],["v_star_den",15789],["v_straw_den",15789],["v_wreath_den",12525],["wreath_den",60525],["e_cabbage_den",16365],["e_comet_den",15597],["e_moon_den",14445],["e_star_den",18093],["e_straw_den",19629],["e_wreath_den",15021]]],["zv2.bin",[["muz",1906605]]],["zv3.bin",[["cabbage_dot",32685],["cabbage_nich",45933],["cabbage_ran",40749],["cabbage_son",32685],["cabbage_spr",64941],["cabbage_zas",92589],["comet_dot",32685],["comet_nich",120429],["comet_ran",40749],["comet_son",32685],["comet_spr",64941],["comet_zas",80493],["moon_dot",32685],["moon_nich",45933],["moon_ran",40749],["moon_son",32685],["moon_spr",64941],["moon_zas",100461],["star_dot",32685],["star_nich",35181],["star_ran",27501],["star_son",32685],["star_spr",64941],["star_zas",88557],["straw_dot",32685],["straw_nich",44205],["straw_ran",40749],["straw_son",32685],["straw_spr",64941],["straw_zas",92589],["v_cabbage_nich",34413],["v_cabbage_nich2",25005],["v_chas",23661],["v_comet_nich",31725],["v_comet_nich2",24237],["v_moon_nich",40173],["v_moon_nich2",21741],["v_ranok",12525],["v_star_nich",36909],["v_star_nich2",21357],["v_straw_nich",34989],["v_straw_nich2",22893],["v_usi",27309],["v_wreath_nich",35181],["v_wreath_nich2",26925],["wreath_dot",32685],["wreath_nich",47277],["wreath_ran",40749],["wreath_son",32685],["wreath_spr",107757],["wreath_zas",81261],["e_cabbage_nich",34029],["e_cabbage_nich2",28077],["e_chas",21933],["e_comet_nich",32109],["e_comet_nich2",30573],["e_khto",10413],["e_moon_nich",37101],["e_moon_nich2",26349],["e_ranok",10989],["e_star_nich",36141],["e_star_nich2",28461],["e_straw_nich",37101],["e_straw_nich2",22893],["e_usi",22317],["e_wreath_nich",34605],["e_wreath_nich2",27117]]],["zv4.bin",[["kolys",773181]]]];
+const ZP=[["zv1.bin?9",[["cabbage_den",60525],["comet_den",64173],["moon_den",61485],["star_den",60525],["straw_den",59949],["v_cabbage_den",18093],["v_comet_den",18477],["v_moon_den",12525],["v_star_den",15789],["v_straw_den",15789],["v_wreath_den",12525],["wreath_den",45165],["e_cabbage_den",16365],["e_comet_den",15597],["e_moon_den",14445],["e_star_den",18093],["e_straw_den",19629],["e_wreath_den",15021],["wreath_spr",107757]]],["zv2.bin",[["muz",1906605]]],["zv3.bin?9",[["cabbage_dot",32685],["cabbage_nich",45933],["cabbage_ran",40749],["cabbage_son",32685],["cabbage_spr",64941],["cabbage_zas",92589],["comet_dot",32685],["comet_nich",120429],["comet_ran",40749],["comet_son",32685],["comet_spr",64941],["comet_zas",80493],["moon_dot",32685],["moon_nich",45933],["moon_ran",40749],["moon_son",32685],["moon_spr",64941],["moon_zas",100461],["star_dot",32685],["star_nich",35181],["star_ran",27501],["star_son",32685],["star_spr",64941],["star_zas",88557],["straw_dot",32685],["straw_nich",44205],["straw_ran",40749],["straw_son",32685],["straw_spr",64941],["straw_zas",92589],["v_cabbage_nich",34413],["v_cabbage_nich2",25005],["v_chas",23661],["v_comet_nich",31725],["v_comet_nich2",24237],["v_moon_nich",40173],["v_moon_nich2",21741],["v_ranok",12525],["v_star_nich",36909],["v_star_nich2",21357],["v_straw_nich",34989],["v_straw_nich2",22893],["v_usi",27309],["v_wreath_nich",35181],["v_wreath_nich2",26925],["wreath_dot",32685],["wreath_nich",47277],["wreath_ran",40749],["wreath_son",32685],["wreath_zas",81261],["e_cabbage_nich",34029],["e_cabbage_nich2",28077],["e_chas",21933],["e_comet_nich",32109],["e_comet_nich2",30573],["e_khto",10413],["e_moon_nich",37101],["e_moon_nich2",26349],["e_ranok",10989],["e_star_nich",36141],["e_star_nich2",28461],["e_straw_nich",37101],["e_straw_nich2",22893],["e_usi",22317],["e_wreath_nich",34605],["e_wreath_nich2",27117]]],["zv4.bin",[["kolys",773181]]]];
 async function zvk(i){const[f,L]=ZP[i];for(let n=0;n<3;n++)try{const o=await fetch(f);if(!o.ok)throw 0;const b=await o.arrayBuffer(),Z=window.ZV=window.ZV||{};let p=0;for(const[k,l]of L){Z[k]=b.slice(p,p+l);p+=l}dec();return}catch(e){await nap(1500)}}
 // перший ролик у сторінці браузер запускає довго (Safari до 2 с): робимо це ще в меню, непомітною цяткою
 async function hrity(){const u=`nova_${HK[0]}_den.mp4`;if(busy||$('r').classList.contains('a'))return;const v=document.createElement('video');v.muted=v.playsInline=true;v.style.cssText='position:fixed;left:0;bottom:0;width:8px;height:6px;opacity:.01;pointer-events:none';v.src=u;document.body.append(v);await Promise.race([v.play().catch(()=>{}),nap(2500)]);await nap(250);v.pause();v.removeAttribute('src');v.load();v.remove()}
-async function pre(){await Promise.all(HK.map(k=>pic(k,'on.jpg')));const Q=HK.slice(),w=async()=>{for(let k;k=Q.shift();){await mov(k,'den.mp4');if(k===HK[0])hrity()}};
+async function pre(){await Promise.all(HK.map(k=>pic(k,'on.jpg')));const Q=HK.slice(),w=async()=>{for(let k;k=Q.shift();){if(k==='wreath')await mov(k,'spr.mp4');await mov(k,'den.mp4');if(k===HK[0])hrity()}};
  await Promise.all([zvk(0),w(),w()]);await zvk(1);await zvk(2);for(const k of HK){await free();await pic(k,'off.jpg')}await zvk(3)}
 function mload(m,k){const u=`nova_${k}_${m.dataset.k}.mp4`;if(m._b)URL.revokeObjectURL(m._b);m._b=0;m.removeAttribute('src');m.load();
  fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.dataset.r===k)m.src=m._b=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}))}).catch(()=>{if(m.dataset.r===k)m.src=u})}
@@ -280,11 +287,11 @@ function sqsoft(n){$('sd').classList.remove('on');const a=act,d=vq(a||'den'),z=w
 let tw=0,pend=0,lc=0;
 const bk=(n,l='den')=>{if(n===sn){act='';sqvid(l,n,.3,1,0)}},
 // дія, що починається й закінчується першою позою денного кола; після неї коло, або дотик, якщо дитина торкнулась наприкінці
-dia=(k,n)=>{const l=k==='son'?'nich':'den',d=vq(l),o=vq(k);o.playbackRate=1;(o.play()||Promise.resolve()).then(()=>{if(n!==sn)return o.pause();act=k;sqshow(k,0,1,.1);amb(cur+'_'+k,false,o.currentTime);d.pause();d.playbackRate=1;d.currentTime=0;en()},()=>bk(n,l));
+dia=(k,n,s=0)=>{const l=k==='son'?'nich':'den',d=vq(l),o=vq(k);o.playbackRate=1;(o.play()||Promise.resolve()).then(()=>{if(n!==sn)return o.pause();act=k;sqshow(k,s,1,.1);amb(cur+'_'+k,false,o.currentTime);d.pause();d.playbackRate=1;d.currentTime=0;en()},()=>bk(n,l));
  const en=()=>{if(n!==sn||act!==k)return;if(!o.ended&&o.currentTime<o.duration-.03)return requestAnimationFrame(en);if(pend){pend=0;if(k==='spr')o.currentTime=0;return dia('dot',n)}act='';lc=0;(d.play()||Promise.resolve()).then(()=>{if(n!==sn)return d.pause();sqshow(l,0,1,.1);amb(cur+'_'+l,true,d.currentTime);setTimeout(()=>{if(k==='spr'&&o.paused|o.ended){o.pause();o.currentTime=0}},200)},()=>{})}};
 // після кожного денного кола, коли поза та сама, грає друга справа
 (function tk(){requestAnimationFrame(tk);const d=vq('den'),c=d.currentTime,R=$('r').classList;if($('sq').lastElementChild!==d||d.paused||!R.contains('a')||R.contains('off')){lc=0;return}
- const o=vq('spr');if(lc>d.duration-.5&&c<.4&&!act&&!tw&&!set.calm&&DS.includes(cur)&&o.readyState>=3&&!o.seeking){lc=0;pend=0;if(o.currentTime>.02){o.currentTime=0;return}dia('spr',sn);return}lc=c})();
+ const o=vq('spr');if(lc-c>d.duration*.5&&c<.6&&!act&&!tw&&!set.calm&&DS.includes(cur)&&o.readyState>=3&&!o.seeking){lc=0;pend=0;if(o.currentTime>.02){o.currentTime=0;return}dia('spr',sn);return}lc=c})();
 // точки посеред нічного кола (кадри), де герой у першій позі
 const EX={comet:[90,180,270],straw:[71],cabbage:[71],moon:[74]};
 const temp=v=>VN.forEach(k=>{const x=vq(k);if(x.playbackRate!==v)x.playbackRate=v});
@@ -297,14 +304,14 @@ function touch(){const n=sn,a=act,A=a==='spr',B=$('r').classList.contains('off')
  const wait=()=>{if(n!==sn)return;const c=d.currentTime;if(goal?c<goal-.02&&c>=t0-.05:c>=t0-.05)return requestAnimationFrame(wait);tw=0;d.playbackRate=1;dia(e,n)};
  requestAnimationFrame(wait)}
 $('r').addEventListener('click',e=>{const b=($('r').classList.contains('off')?NI:DI)[cur];if(!b||e.target.closest('button')||!$('r').classList.contains('nova'))return;const q=$('r').getBoundingClientRect(),x=(e.clientX-q.left)/q.width*100,y=(e.clientY-q.top)/q.height*100;if(x>b[0]-2&&x<b[0]+b[2]+2&&y>b[1]-3&&y<b[1]+b[3]+3)touch()});
-function ranok(n){const v=vq('ran'),day=()=>{act='';sqvid('den',n,0,1,0,()=>sqshow('on',0,1,0))};act='ran';
+function ranok(n){const v=vq('ran'),day=()=>{act='';ranit(n,0,()=>sqshow('on',0,1,0))};act='ran';
  const t=()=>{if(n!==sn||act!=='ran')return;v.ended?sqdusk(n,day):requestAnimationFrame(t)};
  sqdusk(n,()=>{sqvid('ran',n,0,1,0,day);t()})}
 function dozor(n){let p=-1,c=0;const top=()=>$('sq').lastElementChild.dataset.k,t=setInterval(()=>{const k=top();if(n!==sn||k==='nich'||k==='off')return clearInterval(t);if(/^p\d/.test(k))return;const z=vq('zas').currentTime;if(z>p+.2){p=z;c=0;return}if(++c<4)return;clearInterval(t);nn=n;sqnight(n);setTimeout(()=>{if(n===sn&&top()!=='nich'){sqshow('off',.3,1,0);$('sd').classList.remove('on')}},3000)},1500)}
 function sqgo(off){const n=++sn,ab=act;if(off&&!set.calm)dozor(n);temp(1);tw=pend=lc=0;if(!off||ab==='ran')act='';if(set.calm){sqstop();sqdusk(n,()=>sqshow(off?'off':'on',0,1,0));amb(cur+(off?'_nich':'_den'),true,0);if(off)say(slovo(),1200);return}
  if(off&&ab==='ran')return sqnight(n);
  if(!off&&RS.includes(cur)&&/^(nich|nvh|son)$/.test($('sq').lastElementChild.dataset.k)&&vq('ran').readyState>=3){vq('ran').currentTime=0;return ranok(n)}
- if(!off){sqdusk(n,()=>sqvid('den',n,0,1,0,()=>sqshow('on',0,1,0)));return}
+ if(!off){sqdusk(n,()=>ranit(n,0,()=>sqshow('on',0,1,0)));return}
  sqsoft(n)}
 // темрява настає, щойно він хилиться до подушки, а ніч відкриває його вже під ковдрою
 let nn=-1;const sqend=()=>{const v=vq('zas'),q=v.duration-v.currentTime,n=sn;if(nn!==n&&$('sq').lastElementChild===v&&q<1.2){nn=n;setTimeout(()=>{if(n===sn)sqnight(n)},Math.max(0,q-.6)*1000)}};
