@@ -117,16 +117,16 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
   <button class="pc" id="home" aria-label="Назад на мапу"><img src="kn_nazad.png" alt=""></button>
   <button class="b" id="sw" aria-label="Вимикач світла"><img class="so" src="kn_svitlo.png" alt=""><img class="mi" src="kn_temno.png" alt=""></button></section>
  <section class="s" id="end"><div class="t">Добраніч</div><button class="b" id="dawn" aria-label="Ранок, усі прокидаються"><img src="kn_ranok.png" alt=""></button><button class="pc" id="endhome" aria-label="Додому, у меню"><img src="kn_dodomu.png" alt=""></button></section>
- <section class="s" id="menu"><img src="menu.jpg" alt="Сонний солом’яний бичок під зоряним небом"><img class="y" src="zori_0.jpg" alt=""><img class="y" src="zori_1.jpg" alt=""><img class="y" src="zori_2.jpg" alt="">
-  <button class="h" id="go" aria-label="Грати"></button><img class="tt" src="napys.png" alt="Хто ще не спить?" style="pointer-events:none"><div class="t te">Who’s Still Awake?</div>
-  <button class="h ic" id="toabout" style="left:0" aria-label="Про нас"><img src="ico_i.png" alt=""></button><button class="h ic" id="tolock" style="right:0" aria-label="Для батьків"><img src="ico_g.png" alt=""></button></section>
+ <section class="s" id="menu"><img fetchpriority="high" src="menu.jpg" alt="Сонний солом’яний бичок під зоряним небом"><img fetchpriority="high" class="y" src="zori_0.jpg" alt=""><img fetchpriority="high" class="y" src="zori_1.jpg" alt=""><img fetchpriority="high" class="y" src="zori_2.jpg" alt="">
+  <button class="h" id="go" aria-label="Грати"></button><img fetchpriority="high" class="tt" src="napys.png" alt="Хто ще не спить?" style="pointer-events:none"><div class="t te">Who’s Still Awake?</div>
+  <button class="h ic" id="toabout" style="left:0" aria-label="Про нас"><img fetchpriority="high" src="ico_i.png" alt=""></button><button class="h ic" id="tolock" style="right:0" aria-label="Для батьків"><img fetchpriority="high" src="ico_g.png" alt=""></button></section>
  <section class="s pg" id="about"><img src="st_nebo.jpg" alt=""><div class="tl">Про нас</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
   <div class="tx" style="left:11%;top:20.5%;width:52%"><p>«Бавмось» це українська студія, що створює ігри та мультфільми для малят.</p><p>Ми розвиваємо український напрям у дитячих іграх і анімації, де рідна мова, казки й традиції оживають через наших героїв.</p><p>Наша мета полягає у створенні добрих і красивих ігор, з якими діти зростають, знаючи і люблячи своє.</p></div>
   <div class="tx" style="left:66%;top:43.5%;width:28%"><p><b class="g">Наші ігри</b></p><p><b>Українські.</b> Рідною мовою, на основі нашої культури.</p><p><b>Розвивальні.</b> Допомагають дитині пізнавати світ.</p><p>bavmos.com</p></div><img id="msc" src="d_moon_1.png" alt=""><div id="six"></div></section>
  <section class="s pg" id="lock"><img src="st_nebo.jpg" alt=""><div class="tl">Для дорослих</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
   <img id="pad" src="d_straw_0.png" alt=""><img id="ali" src="d_alien_1.png" alt=""><div id="ex"><p>Щоб відкрити налаштування, розв’яжіть приклад.</p><p id="sum"></p><div id="keys"></div><p id="bad" role="status"></p></div></section>
  <section class="s pg" id="parents"><img src="st_nebo.jpg" alt=""><button class="back" data-to="menu" aria-label="Додому, у меню"></button><div id="tabs" role="tablist"></div><div id="pn"></div><img id="who" src="d_rocket_1.png" alt=""></section>
- <section class="s a" id="splash"><button id="logo" aria-label="Далі"><span><img src="akvarel.jpg" alt="Bavmos Animation Studio"><video id="iv" src="intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video></span></button></section>
+ <section class="s a" id="splash"><button id="logo" aria-label="Далі"><span><img fetchpriority="high" src="akvarel.jpg" alt="Bavmos Animation Studio"><video id="iv" src="intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video></span></button></section>
 </main><p id="bok">Поверніть телефон боком, буде більше</p>
 <script>
 {
@@ -172,7 +172,7 @@ const vk={};function slovo(){const a=(set.lang?'e_':'v_')+cur+'_nich',b=a+'2';vk
 let oc=null,dn=false;const FST=['v_khto','e_khto','klats','muz'];
 async function dec(){if(dn)return;dn=true;try{oc=oc||new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000)}catch(e){}
  for(;;){const Z=window.ZV||{},k=FST.find(x=>Z[x])||wantV&&Z[wantV]&&wantV||wantR&&Z[wantR[0]]&&wantR[0]||Object.keys(Z)[0],c=oc||ac;if(!k||!c)break;const b=Z[k];delete Z[k];if(buf[k])continue;
-  try{const x=atob(b),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);const d=await new Promise((g,j)=>{const p=c.decodeAudioData(u.buffer,g,j);if(p&&p.catch)p.catch(j)});buf[k]=d;
+  try{let u=b;if(typeof b==='string'){const x=atob(b);u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);u=u.buffer}const d=await new Promise((g,j)=>{const p=c.decodeAudioData(u,g,j);if(p&&p.catch)p.catch(j)});buf[k]=d;
    if(ac){if(wantS&&wantS[0]===k&&!song)music(...wantS);if(wantR&&wantR[0]===k&&!room)amb(...wantR);if(wantV===k){wantV=null;say(k)}}}catch(e){}
   await new Promise(g=>setTimeout(g,16))}
  dn=false}
@@ -229,7 +229,8 @@ $('v-zasyn').onended=()=>{if($('v-zasyn').classList.contains('on'))dusk('nich')}
 const SQ=[['p1',0,1,.8,1],['p2',1700,.6,.8,1],['p3',4300,.7,.78,2],['v',5700,.3,.75,5],['p5',11620,.3,.75,1],['p6',13300,1.1,.72,1.5],['off',16200,1.6,1,1.8]];let sn=0,fresh=false;
 $('sq').innerHTML=['on',...SQ.map(s=>s[0])].map(k=>k==='v'?['den','zas','nich','dot','spr','son','ran'].map(x=>`<video muted playsinline preload="auto"${x==='den'||x==='nich'?' loop':''} data-k="${x}"></video>`).join('')+'<img alt="" data-k="p4">':`<img alt="" data-k="${k}">`).join('');
 const sqi=k=>$('sq').querySelector(`[data-k=${k}]`);
-function sqshow(k,s,l,ls){const im=want(k),pd={on:'on',den:'on',dot:'on',spr:'on',off:'off',nich:'off',son:'off',ran:'off'}[k];if(pd)$('sq').style.background=`#14132b url(nova_${cur}_${pd}.jpg) 0 0/100% 100%`;$('sq').append(im);im.style.transition='none';im.style.opacity=0;im.offsetWidth;im.style.transition=`opacity ${s}s ease-in-out`;im.style.opacity=1;$('sq').style.setProperty('--lt',ls+'s');$('sq').style.setProperty('--l',sql(l))}
+let pd2='',pd1='';const tl2=(p,two)=>{pd1=p;$('sq').style.background=`#14132b url(nova_${cur}_${p}.jpg) 0 0/100% 100%`;if(two)$('sq').style.background=`url(nova_${cur}_${p}.jpg) 0 0/100% 100%,#14132b url(nova_${cur}_${p==='on'?'off':'on'}.jpg) 0 0/100% 100%`};
+function sqshow(k,s,l,ls){const im=want(k),pd={on:'on',den:'on',dot:'on',spr:'on',off:'off',nich:'off',son:'off',ran:'off'}[k];if(pd)tl2(pd,pd2===cur);$('sq').append(im);im.style.transition='none';im.style.opacity=0;im.offsetWidth;im.style.transition=`opacity ${s}s ease-in-out`;im.style.opacity=1;$('sq').style.setProperty('--lt',ls+'s');$('sq').style.setProperty('--l',sql(l))}
 // у бичка сутінки вже намальовані в кадрі, тому кімнату майже не притемнюємо
 const sql=l=>cur!=='comet'&&l<1?l+.2:l;
 function sqset(k){sn++;temp(1);act='';tw=pend=lc=0;VN.forEach(x=>sqi(x).pause());[...$('sq').children].forEach(i=>{i.style.transition='none';i.style.opacity=+(i.dataset.k===k)});$('sq').style.setProperty('--lt','0s');$('sq').style.setProperty('--l',1)}
@@ -250,12 +251,19 @@ const PU={},IM={},U=f=>PU[f]||f;let lq=0;
 function want(k){const i=sqi(k);if(!cur||i.dataset.l===cur)return i;i.dataset.l=cur;i.src=U(`nova_${cur}_${k}.${i.tagName==='VIDEO'?'mp4':'jpg'}`);return i}
 function ldr(z){const q=++lq,first=z?'off':'on';[...$('sq').children].forEach(i=>{if(i.dataset.r===cur)return;i.dataset.r=cur;i.dataset.l='';i._s=0;i._e=0;if(i._b){URL.revokeObjectURL(i._b);i._b=0}i.removeAttribute('src');if(i.tagName==='VIDEO')i.load()});
  want(first);const O=z?['nich','ran','den','son','zas','dot','spr']:['den','zas','dot','nich','spr','son','ran'];
- (async()=>{for(const k of O){if(q!==lq)return;const v=want(k);if(v.readyState<2)await new Promise(g=>{const t=setTimeout(g,6000),f=()=>{clearTimeout(t);g()};v.addEventListener('loadeddata',f,{once:true});v.addEventListener('error',f,{once:true})});if(k===O[0])await new Promise(g=>setTimeout(g,500))}
+ (async()=>{for(const k of O){if(q!==lq)return;const v=want(k);if(v.readyState<2)await new Promise(g=>{const t=setTimeout(g,6000),f=()=>{clearTimeout(t);g()};v.addEventListener('loadeddata',f,{once:true});v.addEventListener('error',f,{once:true})});if(k===O[0]){await new Promise(g=>setTimeout(g,900));if(q===lq&&pd1){pd2=cur;tl2(pd1,true)}}}
   if(q===lq)[...$('sq').children].forEach(i=>want(i.dataset.k))})()}
 // ще на заставці й мапі: спершу шість кімнат, потім шість денних кіл; поки дитина в кімнаті, черга чекає
-async function pre(){const K=H.map(h=>h[0]).filter(k=>NS.includes(k));for(const x of['on.jpg','den.mp4','off.jpg'])for(const k of K){while(busy||$('r').classList.contains('a'))await new Promise(g=>setTimeout(g,400));const f=`nova_${k}_${x}`;if(PU[f]||IM[f])continue;
- if(!x.endsWith('4')){const i=IM[f]=new Image();i.src=f;await i.decode().catch(()=>{});continue}
- try{const o=await fetch(f);if(!o.ok)continue;const b=await o.blob(),t='video/mp4';PU[f]=URL.createObjectURL(b.type===t?b:new Blob([b],{type:t}))}catch(e){}}}
+// AB: щойно дитина торкнулась домівки, чуже вантаження спиняється, щоб її герой ожив одразу
+const HK=H.map(h=>h[0]).filter(k=>NS.includes(k)),nap=t=>new Promise(g=>setTimeout(g,t)),free=async()=>{while(busy||$('r').classList.contains('a'))await nap(300)};let AB=null;
+async function mov(k,x){const f=`nova_${k}_${x}`;while(!PU[f]){await free();const a=AB=AB&&!AB.signal.aborted?AB:new AbortController();try{const o=await fetch(f,{signal:a.signal});if(!o.ok)return;const b=await o.blob(),t='video/mp4';PU[f]=URL.createObjectURL(b.type===t?b:new Blob([b],{type:t}))}catch(e){if(!a.signal.aborted)return}}}
+const pic=(k,x)=>{const f=`nova_${k}_${x}`;if(IM[f])return 0;const i=IM[f]=new Image();i.src=f;return i.decode().catch(()=>{})};
+const ZP=[["zv1.bin",[["cabbage_den",60525],["comet_den",64173],["moon_den",60525],["star_den",60525],["straw_den",59949],["v_cabbage_den",18093],["v_comet_den",18477],["v_moon_den",12525],["v_star_den",15789],["v_straw_den",15789],["v_wreath_den",12525],["wreath_den",60525],["e_cabbage_den",16365],["e_comet_den",15597],["e_moon_den",14445],["e_star_den",18093],["e_straw_den",19629],["e_wreath_den",15021]]],["zv2.bin",[["muz",1906605]]],["zv3.bin",[["cabbage_dot",32685],["cabbage_nich",45933],["cabbage_ran",40749],["cabbage_son",32685],["cabbage_spr",64941],["cabbage_zas",92589],["comet_dot",32685],["comet_nich",120429],["comet_ran",40749],["comet_son",32685],["comet_spr",64941],["comet_zas",80493],["moon_dot",32685],["moon_nich",45933],["moon_ran",40749],["moon_son",32685],["moon_spr",64941],["moon_zas",100461],["star_dot",32685],["star_nich",35181],["star_ran",27501],["star_son",32685],["star_spr",64941],["star_zas",88557],["straw_dot",32685],["straw_nich",44205],["straw_ran",40749],["straw_son",32685],["straw_spr",64941],["straw_zas",92589],["v_cabbage_nich",34413],["v_cabbage_nich2",25005],["v_chas",23661],["v_comet_nich",31725],["v_comet_nich2",24237],["v_moon_nich",40173],["v_moon_nich2",21741],["v_ranok",12525],["v_star_nich",36909],["v_star_nich2",21357],["v_straw_nich",34989],["v_straw_nich2",22893],["v_usi",27309],["v_wreath_nich",35181],["v_wreath_nich2",26925],["wreath_dot",32685],["wreath_nich",47277],["wreath_ran",40749],["wreath_son",32685],["wreath_spr",107757],["wreath_zas",81261],["e_cabbage_nich",34029],["e_cabbage_nich2",28077],["e_chas",21933],["e_comet_nich",32109],["e_comet_nich2",30573],["e_khto",10413],["e_moon_nich",37101],["e_moon_nich2",26349],["e_ranok",10989],["e_star_nich",36141],["e_star_nich2",28461],["e_straw_nich",37101],["e_straw_nich2",22893],["e_usi",22317],["e_wreath_nich",34605],["e_wreath_nich2",27117]]],["zv4.bin",[["kolys",773181]]]];
+async function zvk(i){const[f,L]=ZP[i];for(let n=0;n<3;n++)try{const o=await fetch(f);if(!o.ok)throw 0;const b=await o.arrayBuffer(),Z=window.ZV=window.ZV||{};let p=0;for(const[k,l]of L){Z[k]=b.slice(p,p+l);p+=l}dec();return}catch(e){await nap(1500)}}
+// перший ролик у сторінці браузер запускає довго (Safari до 2 с): робимо це ще в меню, непомітною цяткою
+async function hrity(){const u=`nova_${HK[0]}_den.mp4`;if(busy||$('r').classList.contains('a'))return;const v=document.createElement('video');v.muted=v.playsInline=true;v.style.cssText='position:fixed;left:0;bottom:0;width:8px;height:6px;opacity:.01;pointer-events:none';v.src=u;document.body.append(v);await Promise.race([v.play().catch(()=>{}),nap(2500)]);await nap(250);v.pause();v.removeAttribute('src');v.load();v.remove()}
+async function pre(){await Promise.all(HK.map(k=>pic(k,'on.jpg')));const Q=HK.slice(),w=async()=>{for(let k;k=Q.shift();){await mov(k,'den.mp4');if(k===HK[0])hrity()}};
+ await Promise.all([zvk(0),w(),w()]);await zvk(1);await zvk(2);for(const k of HK){await free();await pic(k,'off.jpg')}await zvk(3)}
 function mload(m,k){const u=`nova_${k}_${m.dataset.k}.mp4`;if(m._b)URL.revokeObjectURL(m._b);m._b=0;m.removeAttribute('src');m.load();
  fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(m.dataset.r===k)m.src=m._b=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}))}).catch(()=>{if(m.dataset.r===k)m.src=u})}
 // вимикач: кімната темнішає одразу, герой докінчує рух до першої пози (вона ж перший кадр засинання), тоді лягає
@@ -301,7 +309,7 @@ function sqgo(off){const n=++sn,ab=act;if(off&&!set.calm)dozor(n);temp(1);tw=pen
 // темрява настає, щойно він хилиться до подушки, а ніч відкриває його вже під ковдрою
 let nn=-1;const sqend=()=>{const v=vq('zas'),q=v.duration-v.currentTime,n=sn;if(nn!==n&&$('sq').lastElementChild===v&&q<1.2){nn=n;setTimeout(()=>{if(n===sn)sqnight(n)},Math.max(0,q-.6)*1000)}};
 vq('zas').ontimeupdate=sqend;vq('zas').onended=sqend;
-function enter(h){if(busy||ended||winding)return;busy=true;cur=h[0];snd([392,523]);const film=false;$('r').classList.toggle('vid',film);if(film)vgo(zz.has(cur)?'nich':'den',true);
+function enter(h){if(busy||ended||winding)return;busy=true;cur=h[0];AB?.abort();snd([392,523]);const film=false;$('r').classList.toggle('vid',film);if(film)vgo(zz.has(cur)?'nich':'den',true);
  const nv=['comet','straw','cabbage','moon','star','wreath'].includes(cur),rm=(nv?'nova_':'room_')+cur;$('r').classList.toggle('nova',nv);$('r').setAttribute('data-cur',cur);if(nv){ldr(zz.has(cur));sqset(zz.has(cur)?'off':'on')}if(!nv){$('d').src=$('z').src=rm+'_on.jpg';$('n').src=rm+'_off.jpg';$('fa').src=`face_${cur}_on.jpg`;$('fb').src=`face_${cur}_off.jpg`}
  $('d').alt=`Кімната, ${h[1]}`;$('r').classList.toggle('off',zz.has(cur));
   const w1=nv?sqi(zz.has(cur)?'off':'on'):$('d'),im=!film&&w1.decode?w1.decode().catch(()=>{}):0;
@@ -336,7 +344,7 @@ $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.da
   sure=false;zz.clear();ended=false;since=0;timed=false;b.textContent=L().done;return}
  set[k]=+b.dataset.v;if(k==='time'){since=0;if(timed){timed=ended=false;zz.clear()}}try{localStorage.setItem('khto',JSON.stringify(set))}catch(e){}look();lang();panel();vol();if(k==='snd')snd([392,523])};
 $('g').addEventListener('click',e=>{const b=e.target.closest('.back');if(b)nav(b.dataset.to)});
-$('logo').onclick=()=>{if(scr==='splash')nav('menu')};
+$('logo').onclick=()=>domenu();
 $('go').onclick=()=>{nav('map');snd([349,440,523]);if(!ended&&zz.size<6)say('v_khto',1100)};
 $('toabout').onclick=()=>nav('about');$('tolock').onclick=()=>{ask();nav('lock')};
 $('tomenu').onclick=()=>{if(!busy&&!winding)pochatok()};
@@ -357,13 +365,16 @@ let nightAt=0;setInterval(()=>{const R=$('r').classList;if(!R.contains('a')||!R.
  if(!set.soft){left.forEach(i=>zz.add(i));fin();return}
  const step=()=>{const i=left.shift();if(!i){setTimeout(fin,1500);return}zz.add(i);paint();snd([330,262],.05);setTimeout(step,1600)};step()},1000);
 // заставка, акварельний знак проявляється у ролику; якщо ролик не грає, стоїть нерухомий знак
-function intro(){const v=$('iv');let f=false;const end=w=>{if(f)return;f=true;$('logo').classList.add('d');v.pause();setTimeout(()=>{if(scr==='splash')nav('menu')},w)};
+// у меню йдемо, коли всі його картинки готові, інакше воно домальовується частинами
+const MR=Promise.race([Promise.all([...document.querySelectorAll('#menu img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,12000))]);
+const domenu=()=>MR.then(()=>{if(scr==='splash')nav('menu')});
+function intro(){const v=$('iv');let f=false;const end=w=>{if(f)return;f=true;$('logo').classList.add('d');v.pause();setTimeout(domenu,w)};
  if(set.calm||matchMedia('(prefers-reduced-motion:reduce)').matches)return end(2500);
  const g=setTimeout(()=>end(2500),3000);v.onplaying=()=>{clearTimeout(g);setTimeout(()=>end(900),6000)};v.onended=()=>end(1400);v.onerror=()=>end(2500);v.play()?.catch(()=>end(2500))}
 look();lang();panel();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({z:[...zz],s:scr}));
 const go=d=>{(d?.z||[]).forEach(i=>zz.add(i));ended=zz.size===6;if(d?.s==='lock')ask();if(d?.s&&d.s!=='splash')nav(d.s);else intro()};
 hot?.ready?hot.ready(go):go(hot?.data);
-addEventListener('load',()=>setTimeout(pre,300));
+MR.then(pre);
 }
-</script><script src="zvuk0.js" defer></script><script src="zvuky.js" defer></script><script src="muzyka.js" defer></script></body></html>
+</script><script src="zvuk0.js" defer></script></body></html>

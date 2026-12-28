@@ -7,14 +7,10 @@
 <meta name="description" content="Бавмось, українська студія ігор і мультиків для малят. Перша гра вже тут, «Хто ще не спить?», лагідна гра перед сном.">
 <meta property="og:title" content="Бавмось, студія ігор і мультиків для малят">
 <meta property="og:description" content="Перша гра вже тут, «Хто ще не спить?», лагідна гра перед сном.">
-<meta property="og:image" content="https://bavmos.com/img/og.jpg">
+<meta property="og:image" content="https://bavmos.com/img/og.jpg?2">
 <meta property="og:url" content="https://bavmos.com/">
 <meta name="theme-color" content="#F7F2E6">
-<link rel="icon" type="image/png" href="favicon.png">
-<script>
-  // Заставка грає лише з увімкненим JS і без системного обмеження руху; інакше одразу нерухомий знак.
-  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.className = 'intro-on';
-</script>
+<link rel="icon" type="image/png" href="favicon.png?2">
 <style>
   :root{ --coffee:#5A3A24; --ink:#2E1C12; --paper:#F7F2E6; }
   *{box-sizing:border-box}
@@ -63,8 +59,7 @@
 <main>
   <h1>Бавмось</h1>
   <div class="stage">
-    <img class="logo soft" src="img/logo.jpg" width="1600" height="1070" alt="Бавмось, Bavmos Animation Studio">
-    <video class="intro soft" id="intro" src="img/intro.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <img class="logo soft" src="img/logo.jpg?2" width="1600" height="1070" alt="Бавмось, Bavmos Animation Studio">
   </div>
   <p class="lead">Студія ігор і мультиків для малят</p>
   <a class="play" href="hra/"><img src="img/hra.jpg" width="800" height="600" alt="Зоряне небо з шістьма домівками, гра «Хто ще не спить?»"><span>Грати</span></a>
@@ -72,33 +67,5 @@
   <p class="en">Who’s Still Awake? A gentle bedtime game for toddlers, in Ukrainian and English.</p>
 </main>
 <footer>© 2026 Бавмось · bavmos.com</footer>
-<script>
-(function () {
-  var root = document.documentElement, v = document.getElementById('intro');
-  if (root.className.indexOf('intro-on') < 0 || !v) return;
-  var add = function (c) { if ((' ' + root.className + ' ').indexOf(' ' + c + ' ') < 0) root.className += ' ' + c; };
-  var finished = false;
-  function finish(failed) {
-    if (finished) return; finished = true;
-    if (failed) { add('failed'); try { v.pause(); } catch (e) {} }
-    add('text'); add('done');
-  }
-  function start() {
-    var guard = setTimeout(function () { finish(true); }, 3000);   // відео не почалося за 3 с: показати нерухомий знак
-    v.addEventListener('playing', function () {
-      clearTimeout(guard);
-      setTimeout(function () { add('text'); }, 3000);               // підписи наприкінці проявлення
-      setTimeout(function () { finish(false); }, 6000);              // страховка, якщо відео застрягне
-    }, { once: true });
-    v.addEventListener('timeupdate', function () { if (v.currentTime >= 3) add('text'); });   // підписи за часом самого відео
-    v.addEventListener('ended', function () { finish(false); });
-    v.addEventListener('error', function () { finish(true); });
-    var p = v.play(); if (p && p.catch) p.catch(function () { finish(true); });
-  }
-  if (document.hidden) {
-    document.addEventListener('visibilitychange', function h() { if (!document.hidden) { document.removeEventListener('visibilitychange', h); start(); } });
-  } else start();
-})();
-</script>
 </body>
 </html>
