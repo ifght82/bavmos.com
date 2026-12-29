@@ -18,7 +18,8 @@ body{height:100dvh;display:grid;place-items:center;font:600 16px/1.35 ui-rounded
 #g{position:relative;width:min(100vw,133.333vh);width:min(100vw,133.333dvh);aspect-ratio:4/3;container-type:inline-size}
 html.s0,.s0 body{background:#f7f2e6}
 /* малюнок сцени один на весь екран, 2816x1080: гра займає середину, 1440x1080, решта видна на широкому екрані */
-.W,.p,#sq,#sd,#menu>img:first-child,.pg>img:first-child{left:-47.77778%!important;right:auto!important;top:-.2%!important;width:195.55556%!important;height:100.4%!important}
+.W,.p,#sq,#sd,#menu>img:first-child{left:-47.77778%!important;right:auto!important;top:-.2%!important;width:195.55556%!important;height:100.4%!important}
+.pg>img:first-child{left:calc(50% - 50vw)!important;right:auto!important;top:-.2%!important;width:100vw!important;height:100.4%!important;object-fit:cover;object-position:50% 60%}
 /* розмиті поля лишаються для вузького (телефон вертикально) і наддовгого екрана */
 .tlo{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;opacity:0;transition:opacity .5s;pointer-events:none}.tlo.on{opacity:1}
 .tlo b{position:absolute;inset:-40px;background:center/cover;filter:blur(26px) brightness(.8)}
@@ -130,12 +131,12 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
  <section class="s" id="menu"><img fetchpriority="high" src="odn_menu.jpg" alt="Сонний солом’яний бичок під зоряним небом"><img fetchpriority="high" class="y" src="zori_0.jpg" alt=""><img fetchpriority="high" class="y" src="zori_1.jpg" alt=""><img fetchpriority="high" class="y" src="zori_2.jpg" alt="">
   <button class="h" id="go" aria-label="Грати"></button><img fetchpriority="high" class="tt" src="napys.png" alt="Хто ще не спить?" style="pointer-events:none"><div class="t te">Who’s Still Awake?</div>
   <button class="h ic" id="toabout" style="left:0" aria-label="Про нас"><img fetchpriority="high" src="ico_i.png" alt=""></button><button class="h ic" id="tolock" style="right:0" aria-label="Для батьків"><img fetchpriority="high" src="ico_g.png" alt=""></button></section>
- <section class="s pg" id="about"><img fetchpriority="low" src="odn_nebo.jpg" alt=""><div class="tl">Про нас</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
+ <section class="s pg" id="about"><img fetchpriority="low" src="nebo.jpg" alt=""><div class="tl">Про нас</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
   <div class="tx" style="left:11%;top:20.5%;width:52%"><p>«Бавимось» це українська студія, що створює ігри та мультфільми для малят.</p><p>Ми розвиваємо український напрям у дитячих іграх і анімації, де рідна мова, казки й традиції оживають через наших героїв.</p><p>Наша мета полягає у створенні добрих і красивих ігор, з якими діти зростають, знаючи і люблячи своє.</p></div>
   <div class="tx" style="left:66%;top:43.5%;width:28%"><p><b class="g">Наші ігри</b></p><p><b>Українські.</b> Рідною мовою, на основі нашої культури.</p><p><b>Розвивальні.</b> Допомагають дитині пізнавати світ.</p><p>bavmos.com</p></div><img id="msc" src="d_moon_1.png" alt=""><div id="six"></div></section>
- <section class="s pg" id="lock"><img fetchpriority="low" src="odn_nebo.jpg" alt=""><div class="tl">Для дорослих</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
+ <section class="s pg" id="lock"><img fetchpriority="low" src="nebo.jpg" alt=""><div class="tl">Для дорослих</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
   <img id="pad" src="d_straw_0.png" alt=""><img id="ali" src="d_alien_1.png" alt=""><div id="ex"><p>Щоб відкрити налаштування, розв’яжіть приклад.</p><p id="sum"></p><div id="keys"></div><p id="bad" role="status"></p></div></section>
- <section class="s pg" id="parents"><img fetchpriority="low" src="odn_nebo.jpg" alt=""><button class="back" data-to="menu" aria-label="Додому, у меню"></button><div id="tabs" role="tablist"></div><div id="pn"></div><img id="who" src="d_rocket_1.png" alt=""></section>
+ <section class="s pg" id="parents"><img fetchpriority="low" src="nebo.jpg" alt=""><button class="back" data-to="menu" aria-label="Додому, у меню"></button><div id="tabs" role="tablist"></div><div id="pn"></div><img id="who" src="rak_lista.png" alt=""></section>
  <section class="s a" id="splash"><button id="logo" aria-label="Далі"><span><img fetchpriority="high" src="akvarel.jpg" alt="Bavmos Animation Studio"><video id="iv" src="intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video></span></button></section>
 </main><p id="bok">Поверніть телефон боком, буде більше</p>
 <script>
@@ -351,7 +352,7 @@ let tl='',tb='';const T2=[...document.querySelectorAll('.tlo')],bg=(e,f)=>{const
 // яскравість кімнати й боків міняється разом
 function LS(k,v){$('sq').style.setProperty(k,v);T2.forEach(t=>t.style.setProperty(k,v))}
 new MutationObserver(()=>T2.forEach(t=>t.classList.toggle('d',$('sd').classList.contains('on')))).observe($('sd'),{attributes:true,attributeFilter:['class']});
-function tlo(){const o=$('r').classList,R=o.contains('a')&&cur,k=R?cur:{splash:'papir',menu:'odn_menu',about:'odn_nebo',lock:'odn_nebo',parents:'odn_nebo'}[scr]||'mapa',q=R?`odn_${cur}_${o.contains('off')?'off':'on'}`:k==='mapa'?(zz.size>3?'odn_mapa_n':'odn_mapa'):k;
+function tlo(){const o=$('r').classList,R=o.contains('a')&&cur,k=R?cur:{splash:'papir',menu:'odn_menu',about:'nebo',lock:'nebo',parents:'nebo'}[scr]||'mapa',q=R?`odn_${cur}_${o.contains('off')?'off':'on'}`:k==='mapa'?(zz.size>3?'odn_mapa_n':'odn_mapa'):k;
  if(k!==tl){tl=k;const [a,b]=T2,x=a.classList.contains('on')?b:a,y=x===a?b:a;bg(x.children[0],q);x.classList.toggle('k',!!R);T2.forEach(t=>{t.style.setProperty('--lt','0s');t.style.setProperty('--l',1)});x.classList.add('on');y.classList.remove('on')}
  bg(T2.find(t=>t.classList.contains('on')).children[0],q)}
 tlo();setInterval(tlo,250);
