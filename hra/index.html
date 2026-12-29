@@ -360,7 +360,7 @@ $('dawn').onclick=()=>{hush();say('v_ranok',900);ended=false;since=Date.now();zz
 // поля навколо малюнка на екранах, які не 4 на 3: той самий малюнок, розмитий
 let tl='',tb='';const T2=[...document.querySelectorAll('.tlo')],bg=(e,f)=>{const v=f?`url(${U(f+'.jpg')})`:'none';if(e.style.backgroundImage!==v)e.style.backgroundImage=v};
 // яскравість кімнати й боків міняється разом
-function LS(k,v){$('sq').style.setProperty(k,v);T2.forEach(t=>t.style.setProperty(k,v))}
+function LS(k,v){$('sq').style.setProperty(k,v);$('kim').style.setProperty(k,v);T2.forEach(t=>t.style.setProperty(k,v))}
 new MutationObserver(()=>T2.forEach(t=>t.classList.toggle('d',$('sd').classList.contains('on')))).observe($('sd'),{attributes:true,attributeFilter:['class']});
 function tlo(){const o=$('r').classList,R=o.contains('a')&&cur,k=R?cur:{splash:'papir',menu:'odn_menu',about:'nebo',lock:'nebo',parents:'nebo'}[scr]||'mapa',q=R?`odn_${cur}_${o.contains('off')?'off':'on'}`:k==='mapa'?(zz.size>3?'odn_mapa_n':'odn_mapa'):k;
  if(k!==tl){tl=k;const [a,b]=T2,x=a.classList.contains('on')?b:a,y=x===a?b:a;bg(x.children[0],q);x.classList.toggle('k',!!R);T2.forEach(t=>{t.style.setProperty('--lt','0s');t.style.setProperty('--l',1)});x.classList.add('on');y.classList.remove('on')}
