@@ -5,7 +5,7 @@
 <meta name="description" content="Лагідна гра перед сном для малят, у яку залюбки пограють і дорослі. Шість домівок у зоряному небі, шість героїв українських казок, вимикач і колискова. Без реклами й покупок.">
 <meta property="og:title" content="Хто ще не спить? Гра перед сном для малят">
 <meta property="og:description" content="Вимкни світло в шести зоряних домівках і вклади героїв спати. Без реклами й покупок.">
-<meta property="og:image" content="https://www.bavmos.com/hra/og.jpg"><meta property="og:url" content="https://www.bavmos.com/hra/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://www.bavmos.com/hra/og2.jpg"><meta property="og:url" content="https://www.bavmos.com/hra/"><meta property="og:type" content="website">
 <link rel="canonical" href="https://www.bavmos.com/hra/"><link rel="icon" type="image/png" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="hra.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Хто не спить?"><meta name="theme-color" content="#262650">
 <script>window.MZ=fetch('zv2.bin',{priority:'high'});MZ.catch(()=>{})</script>
@@ -42,6 +42,9 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #r.nova #sw::after{content:"";position:absolute;inset:-2.2cqw -2cqw}#r.nova #sw::before{inset:-.9cqw;border-radius:4cqw}
 #r.nova[data-cur=comet] #sw{left:95%;top:43%}#r.nova[data-cur=straw] #sw{left:95.3%;top:37%}#r.nova[data-cur=cabbage] #sw{left:94%;top:33%}#r.nova[data-cur=moon] #sw{left:94%;top:45%}#r.nova[data-cur=star] #sw{left:95%;top:42%}#r.nova[data-cur=wreath] #sw{left:76%;top:37.5%}
 #sq{position:absolute;inset:0;display:none;pointer-events:none;background:#14132b;filter:brightness(var(--l,1));transition:filter var(--lt,1s) ease-in-out}#r.nova #sq{display:block}#sq>*{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#kim{position:absolute;left:0;top:-.2%;width:100%;height:100.4%;pointer-events:none;filter:brightness(var(--l,1));transition:filter var(--lt,1s) ease-in-out}
+#kim img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s ease-in-out}
+#kim img.on{opacity:1;transition-duration:.5s}
 #sd{position:absolute;inset:0;background:#14132b;opacity:0;transition:opacity .5s;pointer-events:none}#sd.on{opacity:1}
 #r.vid #vd{display:block}#r.vid #f{display:none}
 .p{background:url(odn_mapa_n.jpg) 0 0/100% 100%;opacity:0;transition:opacity 1.2s;-webkit-mask-size:100% 100%;mask-size:100% 100%}
@@ -122,14 +125,14 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #fin i{position:absolute;left:0;top:0;width:1.1cqw;height:1.1cqw;border-radius:50%;background:radial-gradient(#fff6d2,#ffd36a 45%,#ffb84000 72%);opacity:0}</style><style id="vnyz">#r.nova #sw{left:auto!important;top:auto!important;right:1.4cqw;bottom:1.2cqw;width:11cqw;height:12.4cqw;margin:0}</style></head><body>
 <div class="tlo" aria-hidden="true"><b></b><u></u></div><div class="tlo" aria-hidden="true"><b></b><u></u></div>
 <main id="g">
- <section class="s" id="map"><div id="w"><img class="p" style="opacity:1;background:none" src="odn_mapa.jpg" alt="Зоряне небо з шістьма домівками"><div class="p" id="all"></div><div id="ps"></div><div id="hs"></div><div id="fin" aria-hidden="true"><img class="nb" src="rak_nebo.jpg" alt=""><video id="ino" muted playsinline preload="none"></video><div id="rk"><img class="v" src="rak_v.png" alt=""><img class="k0" src="rak.png" alt=""><img class="k1" src="rak.png" alt=""></div></div></div><button class="pc" id="tomenu" aria-label="Додому, у меню"><img src="kn_dodomu.png" alt=""></button></section>
+ <section class="s" id="map"><div id="w"><img class="p" style="opacity:1;background:none" src="odn_mapa.jpg" alt="Зоряне небо з шістьма домівками"><div class="p" id="all"></div><div id="ps"></div><div id="hs"></div><div id="fin" aria-hidden="true"><img class="nb" src="fin_nebo.jpg" alt=""><video id="ino" muted playsinline preload="none"></video><div id="rk"><img class="v" src="fin_vohon.webp" alt=""><img class="k0" src="fin_raketa.webp" alt=""><img class="k1" src="fin_raketa.webp" alt=""></div></div></div><button class="pc" id="tomenu" aria-label="Додому, у меню"><img src="kn_dodomu.png" alt=""></button></section>
  <section class="s" id="r"><img class="z" id="z" alt=""><img class="m" id="d" alt=""><img class="m n" id="n" alt="">
-  <div id="sq" aria-hidden="true"></div><i id="sd"></i><div id="vd"><img id="p-den" alt="Бичок жує квітку у своїй хатинці"><img id="p-nich" alt="Бичок спить на возику із сіном"><video id="v-den" muted playsinline preload="auto" loop aria-hidden="true"></video><video id="v-zasyn" muted playsinline preload="auto" aria-hidden="true"></video><video id="v-nich" muted playsinline preload="auto" loop aria-hidden="true"></video><i id="vt"></i></div><div id="f"><img id="fa" alt=""><img class="n" id="fb" alt=""></div>
+  <div id="sq" aria-hidden="true"></div><div id="kim" aria-hidden="true"><img alt="" data-k="den"><img alt="" data-k="nich"></div><i id="sd"></i><div id="vd"><img id="p-den" alt="Бичок жує квітку у своїй хатинці"><img id="p-nich" alt="Бичок спить на возику із сіном"><video id="v-den" muted playsinline preload="auto" loop aria-hidden="true"></video><video id="v-zasyn" muted playsinline preload="auto" aria-hidden="true"></video><video id="v-nich" muted playsinline preload="auto" loop aria-hidden="true"></video><i id="vt"></i></div><div id="f"><img id="fa" alt=""><img class="n" id="fb" alt=""></div>
   <button class="pc" id="home" aria-label="Назад на мапу"><img src="kn_nazad.png" alt=""></button>
   <button class="b" id="sw" aria-label="Вимикач світла"><img class="so" src="kn_svitlo.png" alt=""><img class="mi" src="kn_temno.png" alt=""></button></section>
  <section class="s" id="end"><div class="t">Добраніч</div><button class="b" id="dawn" aria-label="Ранок, усі прокидаються"><img src="kn_ranok.png" alt=""></button><button class="pc" id="endhome" aria-label="Додому, у меню"><img src="kn_dodomu.png" alt=""></button></section>
  <section class="s" id="menu"><img fetchpriority="high" src="odn_menu.jpg" alt="Сонний солом’яний бичок під зоряним небом"><img fetchpriority="high" class="y" src="zori_0.jpg" alt=""><img fetchpriority="high" class="y" src="zori_1.jpg" alt=""><img fetchpriority="high" class="y" src="zori_2.jpg" alt="">
-  <button class="h" id="go" aria-label="Грати"></button><img fetchpriority="high" class="tt" src="napys.png" alt="Хто ще не спить?" style="pointer-events:none"><div class="t te">Who’s Still Awake?</div>
+  <button class="h" id="go" aria-label="Грати"></button><img fetchpriority="high" class="tt" src="nazva.webp" alt="Хто ще не спить?" style="pointer-events:none"><div class="t te">Who’s Still Awake?</div>
   <button class="h ic" id="toabout" style="left:0" aria-label="Про нас"><img fetchpriority="high" src="ico_i.png" alt=""></button><button class="h ic" id="tolock" style="right:0" aria-label="Для батьків"><img fetchpriority="high" src="ico_g.png" alt=""></button></section>
  <section class="s pg" id="about"><img fetchpriority="low" src="nebo.jpg" alt=""><div class="tl">Про нас</div><button class="back" data-to="menu" aria-label="Додому, у меню"></button>
   <div class="tx" style="left:11%;top:20.5%;width:52%"><p>«Бавимось» це українська студія, що створює ігри та мультфільми для малят.</p><p>Ми розвиваємо український напрям у дитячих іграх і анімації, де рідна мова, казки й традиції оживають через наших героїв.</p><p>Наша мета полягає у створенні добрих і красивих ігор, з якими діти зростають, знаючи і люблячи своє.</p></div>
@@ -252,6 +255,13 @@ $('v-zasyn').onended=()=>{if($('v-zasyn').classList.contains('on'))dusk('nich')}
 const SQ=[['v'],['off']];let sn=0,fresh=false;
 $('sq').innerHTML=['on',...SQ.map(s=>s[0])].map(k=>k==='v'?['den','zas','nich','dot','spr','son','ran'].map(x=>`<video muted playsinline preload="auto"${x==='den'||x==='nich'?' loop':''} data-k="${x}"></video>`).join(''):`<img alt="" data-k="${k}">`).join('');
 const sqi=k=>$('sq').querySelector(`[data-k=${k}]`);
+// чітка кімната: нерухомий малюнок над роликом, лише поки герой у колі дня чи ночі; не встиг завантажитись, лишається сам ролик
+const KM=['comet','straw','cabbage','moon','star','wreath'],kmi=[...$('kim').children];let kl='';
+const kset=(i,on)=>{const f=on&&i.dataset.l===cur&&i._ok===cur;i.classList.toggle('on',!!f)};
+const kup=()=>{const e=$('sq').lastElementChild,k=e&&+e.style.opacity?({den:'den',on:'den',nich:'nich',off:'nich'})[e.dataset.k]:'',c=cur;
+ if($('r').classList.contains('a')&&KM.includes(c))[k,k==='den'?'nich':'den'].forEach((x,q)=>{const i=kmi.find(o=>o.dataset.k===x);if(!i||i.dataset.l===c||q&&kmi.some(o=>o.dataset.k===k&&o._ok!==c))return;i.classList.remove('on');i._ok='';i.dataset.l=c;i.src=`kim_${c}_${x}.webp`;i.decode().then(()=>{if(i.dataset.l===c){i._ok=c;kup()}},()=>{})});
+ kmi.forEach(i=>kset(i,i.dataset.k===k))};
+new MutationObserver(kup).observe($('sq'),{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
 let pd2='',pd1='';const tl2=(p,two)=>{pd1=p;$('sq').style.background=`#14132b url(odn_${cur}_${p}.jpg) 0 0/100% 100%`;if(two)$('sq').style.background=`url(odn_${cur}_${p}.jpg) 0 0/100% 100%,#14132b url(odn_${cur}_${p==='on'?'off':'on'}.jpg) 0 0/100% 100%`};
 function sqshow(k,s,l,ls){const im=want(k),pd={on:'on',den:'on',dot:'on',spr:'on',off:'off',nich:'off',son:'off',ran:'off'}[k];if(pd)tl2(pd,pd2===cur);$('sq').append(im);im.style.transition='none';im.style.opacity=0;im.offsetWidth;im.style.transition=`opacity ${s}s ease-in-out`;im.style.opacity=1;LS('--lt',ls+'s');LS('--l',sql(l))}
 // у бичка сутінки вже намальовані в кадрі, тому кімнату майже не притемнюємо
