@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk" class="s0"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vwXSJMqKeMvmjBhKT+H7ZALp4N/xCro3qGZB2KFdDvQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3A8/5BJ0nwcR9cXS6iBHeecA6fAMHsD0eBEaBEIT+Ks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Хто ще не спить?</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -363,7 +363,7 @@ const TYKH=LT||/^((?!chrome|chromium|android|crios).)*safari/i.test(navigator.us
 const rush=(d,n,f)=>{const t0=d.currentTime,D=d.duration,P=PZ[cur+'_'+d.dataset.k]||[],j=P[Math.min(P.length-1,t0*24/6|0)],e=!j||j/24>D-.1,g=e?D-.05:j/24,v=TYKH?1:Math.min(3.2,Math.max(1.2,(g-t0)/.45)),T=performance.now(),L=(g-t0)/v*1000+350;if(TYKH&&g-t0>.5)return f(.3);if(!TYKH)d.playbackRate=v;
  const w=()=>{if(n!==sn)return;const c=d.currentTime;if(c<g&&c>=t0-.01&&!d.ended&&performance.now()-T<L)return requestAnimationFrame(w);d.playbackRate=1;f(e&&(c>=g||c<t0)?.1:.24)};w()};
 function sqsoft(n){$('sd').classList.remove('on');const a=act,d=vq(a||'den'),z=want('zas'),lt=(t,l)=>{LS('--lt',t+'s');LS('--l',l)};act='';amb(null);
- lt(.6,.76);z.pause();z.playbackRate=1;if(z.currentTime>0)z.currentTime=0;let zp=0;if(z.readyState<3){zp=1;(z.play()||Promise.resolve()).then(()=>{if(zp){z.pause();zp=2}},()=>{})}
+ lt(.6,.76);z.pause();z.playbackRate=1;if(z.currentTime>0)z.currentTime=0;let zp=0;if(z.readyState<3){zp=1;(z.play()||Promise.resolve()).then(function w(){if(zp!==1||n!==sn)return;if(z.currentTime>.04){z.pause();zp=2}else setTimeout(w,40)},()=>{})}
  const ly=x=>{const T=performance.now(),go=()=>{if(n!==sn){zp&&z.pause();return}
   // ролик «лягає» ще не прийшов: кімната темнішає далі, а за 0,7 с одразу ніч, герой уже спить
   if(z.readyState<3){if(performance.now()-T<1500){lt(.7,.6);return setTimeout(go,60)}nn=n;d.pause();return sqnight(n)}
@@ -379,15 +379,15 @@ dia=(k,n,s=0)=>{const l=k==='son'?'nich':'den',d=vq(l),o=vq(k);o.playbackRate=1;
  const en=()=>{if(n!==sn||act!==k)return;if(!o.ended&&o.currentTime<o.duration-.03)return requestAnimationFrame(en);if(pend){pend=0;if(k==='spr')o.currentTime=0;return dia('dot',n)}act='';lc=0;(d.play()||Promise.resolve()).then(()=>{if(n!==sn)return d.pause();sqshow(l,0,1,.1);amb(cur+'_'+l,true,d.currentTime);setTimeout(()=>{if(k==='spr'&&o.paused|o.ended){o.pause();o.currentTime=0}},200)},()=>{})}};
 // після кожного денного кола, коли поза та сама, грає друга справа
 (function tk(){requestAnimationFrame(tk);const d=vq('den'),c=d.currentTime,R=$('r').classList;if($('sq').lastElementChild!==d||d.paused||!R.contains('a')||R.contains('off')){lc=0;return}
- const o=vq('spr');if(!act&&!tw&&!set.calm&&d.duration-c<2.2&&d.duration-c>.4&&o.readyState<3&&!o._bu&&o.hasAttribute('src')&&performance.now()-(o._bt||0)>3000){o._bt=performance.now();bud(o,()=>{if(!act&&o.currentTime>.25)o.currentTime=0},()=>{})}
- if(lc-c>d.duration*.5&&c<.6&&!act&&!tw&&!set.calm&&DS.includes(cur)&&o.readyState>=3&&!o._bu&&!o.seeking){lc=0;pend=0;if(o.currentTime>(LT?.25:.02)){o.currentTime=0;return}dia('spr',sn);return}lc=c})();
+ const o=vq('spr');if(!act&&!tw&&!set.calm&&d.duration-c<2.2&&d.duration-c>.4&&o.readyState<3&&!o._bu&&o.hasAttribute('src')&&performance.now()-(o._bt||0)>3000){o._bt=performance.now();const z=()=>{if(!act&&$('sq').lastElementChild!==o){o.pause();if(o.currentTime>.02)o.currentTime=0}};bud(o,z,z)}
+ if(lc-c>d.duration*.5&&c<.6&&!act&&!tw&&!set.calm&&DS.includes(cur)&&o.readyState>=3&&!o._bu&&!o.seeking){lc=0;pend=0;if(LT&&(!o.paused||o.currentTime>.02)){const m=sn;let h=0;tw=1;const go=()=>{if(h)return;h=1;if(m!==sn)return;tw=0;if(!act&&!o.seeking&&$('sq').lastElementChild===d&&!d.paused)dia('spr',m,.3)};o.pause();o.addEventListener('seeked',go,{once:true});setTimeout(go,600);o.currentTime=0;return}if(o.currentTime>.02){o.currentTime=0;return}dia('spr',sn);return}lc=c})();
 // точки посеред нічного кола (кадри), де герой у першій позі
 const EX={comet:[90,180,270],straw:[71],cabbage:[71],moon:[74]};
 const temp=v=>VN.forEach(k=>{const x=vq(k);if(x.playbackRate!==v)x.playbackRate=v});
 function hurry(d,q,n){if(!(q>=1.6))return;d.playbackRate=1.4;setTimeout(()=>{if(n===sn&&tw|pend)d.playbackRate=Math.min(2,Math.max(1.4,q/2))},300)}
 // bud: розбудити невидимий ролик; f, коли готовий, bad, якщо за 1,5 с не прийшов
 const bud=(v,f,bad)=>{if(!v.hasAttribute('src'))return bad();v._bc=[f,bad];if(v._bu)return;const id=v._bu=performance.now(),top=()=>$('sq').lastElementChild===v,end=ok=>{if(v._bu!==id)return;v._bu=0;if(!top())v.pause();v._bc[ok?0:1]()};setTimeout(end,1500,0);
- (v.play()||Promise.resolve()).then(()=>{const w=()=>{if(v._bu!==id){if(!v._bu&&!top())v.pause();return}v.readyState>=3?end(1):setTimeout(w,40)};w()},()=>end(0))};
+ (v.play()||Promise.resolve()).then(()=>{const w=()=>{if(v._bu!==id){if(!v._bu&&!top())v.pause();return}v.readyState>=3&&v.currentTime>.04?end(1):setTimeout(w,40)};w()},()=>end(0))};
 function touch(q){const n=sn,a=act,A=a==='spr',B=$('r').classList.contains('off'),e=B?'son':'dot',d=vq(A?'spr':B?'nich':'den'),o=want(e);if(a&&!A||tw||pend||!(B?NS.includes(cur):DI[cur]))return;if(set.calm)return void play(cur+'_'+e,'snd',1);
  if(d.paused||$('sq').lastElementChild!==d)return;if(!q)snd([659,784],.035);if(!q&&(o.readyState<2||o._bu)){tw=1;return bud(o,()=>{if(n!==sn)return;tw=0;touch(1)},()=>{if(n===sn)tw=0})}
  tw=1;o.pause();if(o.currentTime>(q?.25:0))o.currentTime=0;if(B){tw=0;return dia(e,n,.35)}
